@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Overview">
+<title>Overview</title>
+<style>
+:root {
+  color-scheme: dark;
+  --page: #0b0b0c; --card: #17181a; --card2: #1f2023; --line: #2a2b2f; --base: #474747;
+  --ink: #efefef; --ink2: #9c9c9c; --ink3: #74757a;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888;
+  --good: #0aac23; --warn: #fbb315; --serious: #f18a59; --bad: #dc3c3d; --goodtext: #53c556;
+  --accent: #338ced; --track: #2a2b2f;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --page: #f4f4f5; --card: #ffffff; --card2: #f4f4f5; --line: #e7e7e7; --base: #c2c2c2;
+    --ink: #191919; --ink2: #666666; --ink3: #8a8a8a;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894;
+    --goodtext: #006c10; --accent: #257de0; --track: #e7e7e7;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+body { padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 24px); }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 12px; }
+header { position: sticky; top: 0; z-index: 5; background: var(--page); padding: 12px 0 8px;
+  display: flex; align-items: center; gap: 10px; }
+header h1 { font-size: 20px; margin: 0; font-weight: 650; flex: 1; }
+.upd { color: var(--ink2); font-size: 13px; text-align: right; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600;
+  padding: 2px 8px; border-radius: 999px; background: var(--card2); color: var(--ink2); white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--ink3); flex: none; }
+.dot.ok { background: var(--good); } .dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); }
+.pill.camp { background: rgba(251,179,21,.16); color: var(--warn); }
+@media (prefers-color-scheme: light) { .pill.camp { background: #fff3d6; color: #8a5a00; } }
+.ctx { color: var(--warn); }
+@media (prefers-color-scheme: light) { .ctx { color: #8a5a00; } }
+.pill.live { background: rgba(220,60,61,.16); color: #ff7a7b; }
+@media (prefers-color-scheme: light) { .pill.live { background: #fde4e4; color: #b42324; } }
+section { margin-top: 18px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink2); margin: 0 0 8px 2px;
+  font-weight: 650; display: flex; align-items: center; gap: 8px; }
+h2 .sp { flex: 1; }
+.card { background: var(--card); border-radius: 14px; padding: 12px 14px; }
+.card + .card { margin-top: 8px; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kpi .v { font-size: 28px; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
+.kpi .l { color: var(--ink2); font-size: 13px; }
+.kpi .d { font-size: 13px; color: var(--goodtext); margin-top: 2px; }
+.kpi .d.flat { color: var(--ink3); }
+.row { display: flex; align-items: center; gap: 8px; }
+.row .grow { flex: 1; min-width: 0; }
+.name { font-weight: 650; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sub { color: var(--ink2); font-size: 13px; }
+.muted { color: var(--ink3); }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 10px; text-align: center; }
+.nums b { display: block; font-size: 19px; font-weight: 700; }
+.nums span { color: var(--ink2); font-size: 12px; }
+.prev { margin-top: 8px; font-size: 13px; color: var(--ink2); }
+.prev b { color: var(--ink); font-weight: 600; }
+.bar { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; margin-top: 6px; }
+.bar > i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.bar.thin { height: 6px; }
+.kv { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 3px 0; }
+.kv span:first-child { color: var(--ink2); }
+.kv span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.pf { padding: 10px 0; border-top: 1px solid var(--line); }
+.pf:first-child { border-top: 0; padding-top: 0; }
+.pf:last-child { padding-bottom: 0; }
+.sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.post { padding: 10px 0; border-top: 1px solid var(--line); }
+.post:first-child { border-top: 0; padding-top: 0; }
+.post:last-child { padding-bottom: 0; }
+.post .t { font-weight: 600; font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 4px 9px; border-radius: 8px;
+  background: var(--card2); color: var(--ink); text-decoration: none; font-variant-numeric: tabular-nums; }
+.chip .sw { width: 8px; height: 8px; }
+.chip.q { color: var(--ink3); }
+.chip.f { color: var(--bad); }
+.tag { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 6px; background: var(--card2); color: var(--ink2); }
+.tag.ok { color: var(--goodtext); } .tag.bad { color: #ff7a7b; }
+@media (prefers-color-scheme: light) { .tag.bad { color: #b42324; } }
+.seg { display: inline-flex; background: var(--card2); border-radius: 8px; padding: 2px; text-transform: none; letter-spacing: 0; }
+.seg button { border: 0; background: none; color: var(--ink2); font: inherit; font-size: 12px; font-weight: 600;
+  padding: 3px 10px; border-radius: 6px; cursor: pointer; }
+.seg button.on { background: var(--card); color: var(--ink); }
+.fun { display: grid; grid-template-columns: 92px 1fr 52px; align-items: center; gap: 8px; font-size: 13px; padding: 3px 0; }
+.fun .l { color: var(--ink2); }
+.fun .n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.fun .bar { margin: 0; height: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: right; color: var(--ink2); font-weight: 600; padding: 4px 4px 6px; font-size: 12px; }
+th:first-child, td:first-child { text-align: left; }
+td { text-align: right; padding: 7px 4px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+td:first-child { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tip { position: absolute; pointer-events: none; background: var(--card2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 6px 8px; font-size: 12px; white-space: nowrap; display: none; z-index: 3; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--ink2); margin-bottom: 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.ev { font-size: 13px; padding: 5px 0; border-top: 1px solid var(--line); display: flex; gap: 8px; }
+.ev:first-child { border-top: 0; }
+.ev .w { color: var(--ink3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { font-size: 12px; color: var(--ink3); margin-top: 6px; }
+.detail { font-size: 12px; color: var(--ink2); margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical; overflow: hidden; }
+.empty { color: var(--ink3); font-size: 14px; padding: 4px 0; }
+#locked { text-align: center; color: var(--ink3); padding: 80px 20px; }
+details summary { cursor: pointer; color: var(--ink2); font-size: 13px; list-style: none; padding-top: 8px; }
+details summary::-webkit-details-marker { display: none; }
+a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Overview</h1><div class="upd" id="upd"></div></header>
+  <div id="locked">Nothing to show.</div>
+  <main id="app" hidden></main>
+</div>
+<script>
+(() => {
+"use strict";
+const DATA_URL = "https://raw.githubusercontent.com/stillanotherguy/clipper-site/blob/77a7a0e480e2ead5.bin";
+const PF = { youtube_shorts: ["YouTube", "--s1"], tiktok: ["TikTok", "--s2"], instagram_reels: ["Instagram", "--s3"] };
+const PFK = Object.keys(PF);
+let D = null, win = "24h", lastFetch = 0;
+
+// ---------- key ----------
+function getKey() {
+  let k = (location.hash || "").replace(/^#/, "").replace(/^k=/, "");
+  try {
+    if (k) localStorage.setItem("k", k); else k = localStorage.getItem("k") || "";
+  } catch (e) {}
+  return k;
+}
+function b64u(s) {
+  s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "=";
+  return Uint8Array.from(atob(s), c => c.charCodeAt(0));
+}
+async function load() {
+  const k = getKey();
+  if (!k) return;
+  try {
+    const r = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store", referrerPolicy: "no-referrer" });
+    if (!r.ok) throw new Error(r.status);
+    const buf = new Uint8Array(await r.arrayBuffer());
+    const key = await crypto.subtle.importKey("raw", b64u(k), "AES-GCM", false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, key, buf.slice(12));
+    D = JSON.parse(new TextDecoder().decode(plain));
+    lastFetch = Date.now();
+    render();
+  } catch (e) {
+    if (!D) document.getElementById("locked").textContent = "Nothing to show.";
+    stamp();
+  }
+}
+
+// ---------- formatting ----------
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function n(v) {
+  if (v == null) return "–";
+  v = +v;
+  if (Math.abs(v) >= 1e6) return (v / 1e6).toFixed(v >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M";
+  if (Math.abs(v) >= 1e4) return Math.round(v / 1e3) + "k";
+  if (Math.abs(v) >= 1e3) return (v / 1e3).toFixed(1).replace(/\.0$/, "") + "k";
+  return String(Math.round(v));
+}
+const full = v => v == null ? "–" : Math.round(v).toLocaleString("en-US");
+function ago(t) {
+  if (!t) return "–";
+  const s = Date.now() / 1000 - t;
+  if (s < 60) return "just now";
+  if (s < 3600) return Math.round(s / 60) + " min ago";
+  if (s < 86400 * 2) return Math.round(s / 3600) + " h ago";
+  return Math.round(s / 86400) + " d ago";
+}
+function clock(t) {
+  if (!t) return "–";
+  const o = { hour: "numeric", minute: "2-digit", timeZone: D.tz };
+  const d = new Date(t * 1000), today = new Date();
+  const day = x => x.toLocaleDateString("en-CA", { timeZone: D.tz });
+  if (day(d) !== day(today)) o.weekday = "short";
+  try { return d.toLocaleTimeString("en-US", o); } catch (e) { delete o.timeZone; return d.toLocaleTimeString("en-US", o); }
+}
+function hourLabel(t) {
+  const d = new Date(t * 1000);
+  const o = { hour: "numeric", timeZone: D.tz }, day = x => x.toLocaleDateString("en-CA", { timeZone: D.tz });
+  if (day(d) !== day(new Date())) o.weekday = "short";
+  try { return d.toLocaleString("en-US", o); } catch (e) { delete o.timeZone; return d.toLocaleString("en-US", o); }
+}
+const plural = (v, w) => `${full(v)} ${w}${v === 1 ? "" : "s"}`;
+function dur(a, b) {
+  const m = Math.max(0, (b - a) / 60);
+  return m < 60 ? Math.round(m) + " min" : (m / 60).toFixed(1).replace(/\.0$/, "") + " h";
+}
+const pct = (a, b) => b ? Math.max(0, Math.min(100, 100 * a / b)) : 0;
+const cv = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const sw = key => `<i class="sw" style="background:var(${PF[key][1]})"></i>`;
+const subTag = s => !s ? "" : `<span class="tag ${/submitted/.test(s) ? "ok" : s === "failed" ? "bad" : ""}">${esc(s === "dry_run_ok" ? "test run" : s.replace(/_/g, " "))}</span>`;
+
+// ---------- sections ----------
+function header() {
+  const h = D.health, fresh = h.running;
+  const age = Date.now() / 1000 - D.at;
+  const cls = !fresh ? "bad" : (h.watchdog.ok === false ? "warn" : "ok");
+  const label = !fresh ? "Stopped" : (h.watchdog.ok === false ? "Needs a look" : "Running");
+  document.getElementById("upd").innerHTML =
+    `<span class="pill"><i class="dot ${cls}"></i>${label}</span><div style="margin-top:3px">updated ${ago(D.at)}${age > 1800 ? " ⚠" : ""}</div>`;
+}
+function stamp() { if (D) header(); }
+
+function kpis() {
+  const k = D.kpi;
+  const d24 = k.views_24h > 0 ? `<div class="d">+${full(k.views_24h)} in 24 h</div>` : `<div class="d flat">no change in 24 h</div>`;
+  return `<section><div class="kpis">
+    <div class="card kpi"><div class="l">Views, all posts</div><div class="v">${n(k.views)}</div>${d24}</div>
+    <div class="card kpi"><div class="l">Live now</div><div class="v">${k.live}</div><div class="d flat">${k.live_campaign} campaign</div></div>
+    <div class="card kpi"><div class="l">Clips made, 24 h</div><div class="v">${k.clips_24h}</div><div class="d flat">${k.clips_posted} clips posted so far</div></div>
+    <div class="card kpi"><div class="l">Posts, 24 h</div><div class="v">${k.posts_24h}</div><div class="d flat">across 3 platforms</div></div>
+  </div></section>`;
+}
+
+function liveNow() {
+  const live = D.channels.filter(c => c.live);
+  let h = `<section><h2>Live now <span class="sp"></span><span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">${live.length} watched</span></h2>`;
+  if (!live.length) return h + `<div class="card empty">Nobody we watch is live.</div></section>`;
+  for (const c of live) {
+    const s = c.current || {};
+    const prev = c.previous.length
+      ? `Earlier streams: ${c.previous.slice(0, 4).map(p => `<b>${p.kept}</b>`).join(" · ")} clips` +
+        (c.avg_kept_prev != null ? ` <span class="muted">(avg ${c.avg_kept_prev})</span>` : "")
+      : `<span class="muted">First stream we've caught</span>`;
+    h += `<div class="card">
+      <div class="row"><div class="grow"><div class="name">${esc(c.name)}</div>
+        <div class="sub">${s.start ? "this stream since " + clock(s.start) + " · " + dur(s.start, D.at) : "no moments yet this stream"}</div></div>
+        ${c.campaign ? `<span class="pill camp">Campaign</span>` : c.kind === "roster" ? `<span class="pill">Standby</span>` : ""}</div>
+      <div class="nums">
+        <div><b>${s.kept || 0}</b><span>clips made</span></div>
+        <div><b>${s.posted || 0}</b><span>posted</span></div>
+        <div><b>${n(s.views || 0)}</b><span>views</span></div>
+        <div><b>${s.judged || 0}</b><span>of ${s.moments || 0} judged</span></div>
+      </div>
+      <div class="prev">${prev}${s.best != null ? ` · best score now <b>${s.best}</b>` : ""}</div>
+    </div>`;
+  }
+  return h + `</section>`;
+}
+
+function platforms() {
+  let h = `<section><h2>Platforms</h2><div class="card">`;
+  for (const k of PFK) {
+    const p = D.platforms[k]; if (!p) continue;
+    const noStats = p.posts && !p.with_stats;
+    h += `<div class="pf"><div class="row">${sw(k)}<div class="grow name" style="font-size:15px">${PF[k][0]}</div>
+      <div style="font-weight:700;font-size:17px">${noStats ? `<span class="muted" style="font-weight:500;font-size:13px">no view data yet</span>` : n(p.views) + ` <span class="sub" style="font-weight:500">views</span>`}</div></div>
+      <div class="kv"><span>${p.posts} posts · avg ${p.avg_views == null ? "–" : n(p.avg_views)}/post</span><span>${plural(p.likes, "like")} · ${plural(p.comments, "comment")}</span></div>
+      <div class="kv"><span>Posted in last 24 h</span><span>${p.posts_24h} of ${p.cap_24h || "–"}${p.queued ? ` · ${p.queued} queued` : ""}${p.failed_24h ? ` · <span style="color:var(--bad)">${p.failed_24h} failed</span>` : ""}</span></div>
+      <div class="bar thin"><i style="width:${pct(p.posts_24h, p.cap_24h)}%;background:var(${PF[k][1]})"></i></div>
+      ${p.stats_at ? `<div class="note">numbers checked ${ago(p.stats_at)}</div>` : ""}
+    </div>`;
+  }
+  return h + `<div class="note">TikTok and Instagram numbers come through Buffer, which refreshes them about once a day.</div></div></section>`;
+}
+
+function viewsChart() {
+  const vs = D.views_series, ser = vs.series;
+  const len = ser[PFK[0]].length;
+  if (len < 2) return "";
+  return `<section><h2>Views over time</h2><div class="card">
+    <div class="legend">${PFK.map(k => `<span>${sw(k)}${PF[k][0]}</span>`).join("")}</div>
+    <div class="chart" id="vchart"></div></div></section>`;
+}
+function drawViews() {
+  const el = document.getElementById("vchart"); if (!el) return;
+  const vs = D.views_series, ser = vs.series, len = ser[PFK[0]].length;
+  const W = Math.max(300, el.clientWidth), H = 180, L = 40, R = 8, T = 8, B = 22;
+  const max = Math.max(4, ...PFK.flatMap(k => ser[k]));
+  const step = (() => { const raw = max / 4, p = Math.pow(10, Math.floor(Math.log10(raw))); for (const m of [1, 2, 5, 10]) if (m * p >= raw) return m * p; })();
+  const nice = step * Math.ceil(max / step), gl = Math.round(nice / step);
+  const x = i => L + (W - L - R) * i / (len - 1), y = v => T + (H - T - B) * (1 - v / nice);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Views over time by platform">`;
+  for (let g = 0; g <= gl; g++) {
+    const v = step * g, yy = y(v);
+    s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="${g ? cv("--line") : cv("--base")}" stroke-width="1"/>`;
+    s += `<text x="${L - 6}" y="${yy + 4}" text-anchor="end" font-size="11" fill="${cv("--ink2")}">${n(v)}</text>`;
+  }
+  const ticks = Math.min(3, len - 1);
+  for (let t = 0; t <= ticks; t++) {
+    const i = Math.round((len - 1) * t / ticks), at = vs.start + i * vs.step;
+    s += `<text x="${x(i)}" y="${H - 4}" text-anchor="${t === 0 ? "start" : t === ticks ? "end" : "middle"}" font-size="11" fill="${cv("--ink2")}">${hourLabel(at)}</text>`;
+  }
+  for (const k of PFK) {
+    const pts = ser[k].map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="${cv(PF[k][1])}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  s += `<line id="vx" y1="${T}" y2="${H - B}" stroke="${cv("--ink3")}" stroke-width="1" visibility="hidden"/>`;
+  s += PFK.map(k => `<circle id="vd-${k}" r="4" fill="${cv(PF[k][1])}" stroke="${cv("--card")}" stroke-width="2" visibility="hidden"/>`).join("");
+  s += `<rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent" id="vhit"/></svg><div class="tip" id="vtip"></div>`;
+  el.innerHTML = s;
+  const hit = el.querySelector("#vhit"), tip = el.querySelector("#vtip"), svg = el.querySelector("svg");
+  const move = ev => {
+    const r = svg.getBoundingClientRect(), px = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(len - 1, Math.round((px - L) / (W - L - R) * (len - 1))));
+    const xx = x(i);
+    const vx = el.querySelector("#vx"); vx.setAttribute("x1", xx); vx.setAttribute("x2", xx); vx.setAttribute("visibility", "visible");
+    for (const k of PFK) { const c = el.querySelector("#vd-" + k); c.setAttribute("cx", xx); c.setAttribute("cy", y(ser[k][i])); c.setAttribute("visibility", "visible"); }
+    tip.innerHTML = `<div class="muted">${clock(vs.start + i * vs.step)}</div>` + PFK.map(k => `<div>${sw(k)} ${PF[k][0]} <b>${full(ser[k][i])}</b></div>`).join("");
+    tip.style.display = "block";
+    const left = xx * r.width / W;
+    tip.style.left = Math.min(r.width - tip.offsetWidth, Math.max(0, left - tip.offsetWidth / 2)) + "px";
+    tip.style.top = "-8px";
+  };
+  const out = () => { tip.style.display = "none"; el.querySelectorAll("#vx,circle").forEach(e => e.setAttribute("visibility", "hidden")); };
+  hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move);
+  hit.addEventListener("pointerleave", out); hit.addEventListener("touchend", () => setTimeout(out, 1500));
+}
+
+function posts() {
+  let h = `<section><h2>Recent posts</h2><div class="card">`;
+  if (!D.posts.length) return h + `<div class="empty">No posts yet.</div></div></section>`;
+  for (const p of D.posts.slice(0, 12)) {
+    const chips = PFK.filter(k => p.platforms[k]).map(k => {
+      const x = p.platforms[k];
+      if (x.status !== "posted") return `<span class="chip ${x.status === "failed" ? "f" : "q"}">${sw(k)}${x.status}</span>`;
+      const v = x.views == null ? "–" : n(x.views);
+      const inner = `${sw(k)}${v}${x.likes ? ` <span class="muted">♥ ${n(x.likes)}</span>` : ""}${p.campaign ? subTag(x.submit || "not sent") : ""}`;
+      return x.url ? `<a class="chip" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>` : `<span class="chip">${inner}</span>`;
+    }).join("");
+    h += `<div class="post"><div class="t">${esc(p.title || p.clip)}</div>
+      <div class="sub">${esc(p.channel)} · score ${p.score ?? "–"} · ${ago(p.at)}${p.campaign ? ` · <span class="ctx">campaign</span>` : ""}</div>
+      <div class="chips">${chips}</div></div>`;
+  }
+  return h + `</div></section>`;
+}
+
+function campaigns() {
+  let h = `<section><h2>Campaigns</h2>`;
+  if (!D.campaigns.length) return h + `<div class="card empty">No campaign channels set up.</div></section>`;
+  const idle = D.campaigns.filter(c => !c.live && !c.posts && !Object.keys(c.submissions || {}).length);
+  for (const c of D.campaigns.filter(c => !idle.includes(c))) {
+    const subs = Object.entries(c.submissions || {}).map(([k, v]) => `${v} ${k.replace(/_/g, " ")}`).join(" · ") || "none yet";
+    h += `<div class="card">
+      <div class="row"><div class="grow name">${esc(c.name)}</div>${c.live ? `<span class="pill live"><i class="dot bad"></i>Live</span>` : `<span class="pill">Offline</span>`}</div>
+      <div class="kv" style="margin-top:6px"><span>Counted toward payout</span><span><b>${full(c.counted_views)}</b> / ${n(c.goal)}</span></div>
+      <div class="bar"><i style="width:${pct(c.counted_views, c.goal)}%;min-width:${c.counted_views ? 4 : 0}px"></i></div>
+      <div class="kv"><span>Views on clips past ${c.min_views}</span><span>${full(c.eligible_views)}</span></div>
+      <div class="kv"><span>All views</span><span>${full(c.views)} on ${c.clips} clip${c.clips === 1 ? "" : "s"} (${c.posts} posts)</span></div>
+      <div class="kv"><span>Quota, 24 h</span><span>${c.quota_used_24h} of ${c.quota || "–"} clips</span></div>
+      <div class="kv"><span>Link submissions</span><span>${esc(subs)}</span></div>
+      ${c.last_submit ? `<div class="detail">Last: ${subTag(c.last_submit.status)} ${ago(c.last_submit.at)}. ${esc(c.last_submit.detail)}</div>` : ""}
+    </div>`;
+  }
+  if (idle.length) h += `<div class="card"><div class="sub">No clips yet, offline</div>${idle.map(c =>
+    `<div class="kv"><span>${esc(c.name)}</span><span>0 / ${n(c.goal)} · quota ${c.quota_used_24h} of ${c.quota || "–"}</span></div>`).join("")}</div>`;
+  return h + `<div class="note" style="margin:6px 2px 0">Only submitted links count. Each clip counts once it passes the minimum views.</div></section>`;
+}
+
+function funnel() {
+  const f = D.funnel[win];
+  const rows = [["Moments", f.moments], ["Judged", f.judged], ["Scored 5+", f.five_plus],
+    [`Scored ${D.post_threshold}+`, f.bar_plus], ["Clips made", f.kept], ["Posted", f.posted]];
+  const max = Math.max(1, f.moments);
+  const dr = f.dropped || {}, names = { weak_spike: "weak spike", budget: "Claude budget full", cooldown: "same-channel cooldown", reaction_gate: "chat-reaction gate", other: "other" };
+  const drops = Object.entries(dr).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${full(v)} ${names[k] || k}`).join(" · ");
+  const hm = Math.max(1, ...f.hist);
+  const BW = 100 / 11;
+  let hist = `<svg viewBox="0 0 330 110" role="img" aria-label="Judge score distribution">`;
+  f.hist.forEach((v, i) => {
+    const hgt = v ? Math.max(6, 80 * v / hm) : 0, xx = i * 30 + 2;
+    const on = i >= D.post_threshold;
+    hist += `<g><title>score ${i}: ${v}</title>${hgt ? `<path d="M${xx},92 v-${hgt - 4} q0,-4 4,-4 h18 q4,0 4,4 v${hgt - 4} z" fill="${on ? cv("--s1") : cv("--base")}"/>` : ""}
+      ${v ? `<text x="${xx + 13}" y="${88 - hgt}" text-anchor="middle" font-size="10" fill="${cv("--ink2")}">${v}</text>` : ""}
+      <text x="${xx + 13}" y="106" text-anchor="middle" font-size="11" fill="${cv("--ink2")}">${i}</text></g>`;
+  });
+  hist += `<line x1="0" x2="330" y1="92.5" y2="92.5" stroke="${cv("--base")}"/></svg>`;
+  return `<section><h2>Judge funnel <span class="sp"></span><span class="seg"><button data-w="24h" class="${win === "24h" ? "on" : ""}">24 h</button><button data-w="7d" class="${win === "7d" ? "on" : ""}">7 days</button></span></h2>
+    <div class="card">
+      ${rows.map(([l, v]) => `<div class="fun"><span class="l">${l}</span><div class="bar"><i style="width:${pct(v, max)}%;min-width:${v ? 3 : 0}px"></i></div><span class="n">${full(v)}</span></div>`).join("")}
+      <div class="note">Skipped before judging: ${drops || "none"}</div>
+      <div class="sub" style="margin-top:12px">Judge scores <span class="muted">(blue = at or above the ${D.post_threshold} bar)</span></div>
+      ${hist}
+      ${f.best.length ? `<details><summary>Top scores ▾</summary>${f.best.map(b => `<div class="kv"><span>${esc(b.title)}<br><span class="muted">${esc(b.channel)}</span></span><span><b>${b.score}</b></span></div>`).join("")}</details>` : ""}
+    </div></section>`;
+}
+
+function channelTable() {
+  const rows = D.channels.filter(c => c.total.moments || c.live);
+  const idle = D.channels.length - rows.length;
+  let h = `<section><h2>All channels <span class="sp"></span><span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">last 14 days</span></h2><div class="card" style="padding:10px 10px 4px">
+    <table><thead><tr><th>Channel</th><th>Now</th><th>Before</th><th>Posted</th><th>Views</th><th>Best</th></tr></thead><tbody>`;
+  for (const c of rows) {
+    const now = c.current ? c.current.kept : "";
+    const before = c.previous.length ? c.previous.slice(0, 3).map(p => p.kept).join("·") : "–";
+    h += `<tr><td>${c.live ? `<i class="dot bad" style="width:6px;height:6px;margin-right:5px;vertical-align:1px"></i>` : ""}${esc(c.name)}${c.campaign ? ` <span class="ctx">$</span>` : ""}</td>
+      <td>${now === "" ? `<span class="muted">–</span>` : now}</td><td>${before}</td><td>${c.total.posted}</td><td>${n(c.total.views)}</td><td>${c.total.best ?? "–"}</td></tr>`;
+  }
+  h += `</tbody></table><div class="note" style="padding:0 4px 6px">Clips made per stream: "Now" is the live stream, "Before" the last three, newest first. $ = campaign.${idle ? ` ${idle} more watched channel${idle === 1 ? " has" : "s have"} had no moments.` : ""}</div></div></section>`;
+  return h;
+}
+
+function claude() {
+  const c = D.claude;
+  const kinds = Object.entries(c.today || {}).sort((a, b) => b[1].calls - a[1].calls)
+    .map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><span>${v.calls} calls · $${v.cost_usd.toFixed(2)}</span></div>`).join("");
+  return `<section><h2>Claude use</h2><div class="card">
+    <div class="kv"><span>Judge calls, this hour</span><span>${c.judge_last_hour} of ${c.judge_cap_hour}</span></div>
+    <div class="bar thin"><i style="width:${pct(c.judge_last_hour, c.judge_cap_hour)}%"></i></div>
+    <div class="kv" style="margin-top:6px"><span>Judge calls, 24 h</span><span>${c.judge_24h} of ${c.judge_cap_day}</span></div>
+    <div class="bar thin"><i style="width:${pct(c.judge_24h, c.judge_cap_day)}%"></i></div>
+    <div class="sub" style="margin-top:10px">Today</div>${kinds || `<div class="empty">No calls yet today.</div>`}
+    <div class="note">Dollar figures are what the same calls would cost on the API ($${(c.today_cost_usd || 0).toFixed(2)} today). They run on the Claude Code plan.</div>
+  </div></section>`;
+}
+
+function health() {
+  const h = D.health, w = h.watchdog;
+  const hbAge = h.heartbeat_at ? Date.now() / 1000 - h.heartbeat_at : null;
+  const q = Object.entries(h.judge_queue || {}).map(([k, v]) => `${v} ${k}`).join(" · ") || "empty";
+  const issues = (w.issues || []).map(i => `<div class="ev"><i class="dot ${i.severity === "fail" ? "bad" : "warn"}" style="margin-top:5px"></i><span>${esc(i.title)}</span></div>`).join("");
+  const events = (w.events || []).map(e => `<div class="ev"><span class="w">${clock(e.at)}</span><span>${esc(e.title)}</span></div>`).join("");
+  const errs = (h.errors || []).map(e => `<div class="ev"><span class="w">${e.count}×</span><span>${esc(e.template)}</span></div>`).join("");
+  return `<section><h2>Health</h2><div class="card">
+    <div class="kv"><span>Autopilot</span><span><i class="dot ${h.running ? "ok" : "bad"}"></i> ${h.running ? "running" : "not running"}${h.mode ? " · " + esc(h.mode) : ""}</span></div>
+    <div class="kv"><span>Last heartbeat</span><span>${hbAge == null ? "–" : ago(h.heartbeat_at)}</span></div>
+    <div class="kv"><span>Up since</span><span>${clock(h.started_at)}</span></div>
+    <div class="kv"><span>Watchdog</span><span><i class="dot ${w.ok === false ? "warn" : w.ok ? "ok" : ""}"></i> ${w.ok === false ? (w.issues || []).length + " issue(s)" : w.ok ? "all clear" : "–"}${w.paused ? " · paused" : ""} · ${ago(w.at)}</span></div>
+    <div class="kv"><span>Disk free</span><span>${h.disk_free_gb == null ? "–" : h.disk_free_gb + " GB"}</span></div>
+    <div class="kv"><span>Judge queue</span><span>${esc(q)}</span></div>
+    <div class="kv"><span>Standby channels</span><span>${h.roster.live.length} live of ${h.roster.checked} checked</span></div>
+    <div class="kv"><span>Version</span><span class="muted">${esc(h.sha || "–")}</span></div>
+    ${issues ? `<div class="sub" style="margin-top:10px">Open issues</div>${issues}` : ""}
+    ${errs ? `<div class="sub" style="margin-top:10px">Repeated errors, last 2 h</div>${errs}` : ""}
+    ${events ? `<details><summary>Watchdog log ▾</summary>${events}</details>` : ""}
+  </div></section>`;
+}
+
+function render() {
+  document.getElementById("locked").hidden = true;
+  const app = document.getElementById("app");
+  app.hidden = false;
+  const open = [...app.querySelectorAll("details")].map(d => d.open);
+  app.innerHTML = kpis() + liveNow() + campaigns() + posts() + platforms() + viewsChart() + funnel() + channelTable() + claude() + health();
+  app.querySelectorAll("details").forEach((d, i) => { if (open[i]) d.open = true; });
+  app.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { win = b.dataset.w; render(); }));
+  drawViews();
+  header();
+}
+
+window.addEventListener("resize", () => { if (D) drawViews(); });
+window.addEventListener("hashchange", load);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastFetch > 60000) load(); });
+setInterval(() => { if (!document.hidden) load(); }, 120000);
+setInterval(stamp, 30000);
+load();
+})();
+</script>
+</body>
+</html>
