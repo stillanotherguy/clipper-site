@@ -213,10 +213,11 @@ const subTag = s => !s ? "" : `<span class="tag ${/submitted/.test(s) ? "ok" : s
 function header() {
   const h = D.health, fresh = h.running;
   const age = Date.now() / 1000 - D.at;
-  const cls = !fresh ? "bad" : (h.watchdog.ok === false ? "warn" : "ok");
-  const label = !fresh ? "Stopped" : (h.watchdog.ok === false ? "Needs a look" : "Running");
+  const stale = age > 1500;
+  const cls = stale ? "warn" : !fresh ? "bad" : (h.watchdog.ok === false ? "warn" : "ok");
+  const label = stale ? "Not updating" : !fresh ? "Stopped" : (h.watchdog.ok === false ? "Needs a look" : "Running");
   document.getElementById("upd").innerHTML =
-    `<span class="pill"><i class="dot ${cls}"></i>${label}</span><div style="margin-top:3px">updated ${ago(D.at)}${age > 1800 ? " ⚠" : ""}</div>`;
+    `<span class="pill"><i class="dot ${cls}"></i>${label}</span><div style="margin-top:3px${stale ? ";color:var(--warn)" : ""}">updated ${ago(D.at)} · ${clock(D.at)}</div>`;
 }
 function stamp() { if (D) header(); }
 
