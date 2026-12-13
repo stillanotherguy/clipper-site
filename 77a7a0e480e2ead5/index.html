@@ -349,7 +349,7 @@ function campaigns() {
   if (!D.campaigns.length) return h + `<div class="card empty">No campaign channels set up.</div></section>`;
   const idle = D.campaigns.filter(c => !c.live && !c.posts && !Object.keys(c.submissions || {}).length);
   for (const c of D.campaigns.filter(c => !idle.includes(c))) {
-    const subs = Object.entries(c.submissions || {}).map(([k, v]) => `${v} ${k.replace(/_/g, " ")}`).join(" · ") || "none yet";
+    const subs = Object.entries(c.submissions || {}).map(([k, v]) => `${v} ${k.replace(/_/g, " ")}`).join(" · ") || "none posted";
     h += `<div class="card">
       <div class="row"><div class="grow name">${esc(c.name)}</div>${c.live ? `<span class="pill live"><i class="dot bad"></i>Live</span>` : `<span class="pill">Offline</span>`}</div>
       <div class="kv" style="margin-top:6px"><span>Counted toward payout</span><span><b>${full(c.counted_views)}</b> / ${n(c.goal)}</span></div>
@@ -357,13 +357,13 @@ function campaigns() {
       <div class="kv"><span>Views on clips past ${c.min_views}</span><span>${full(c.eligible_views)}</span></div>
       <div class="kv"><span>All views</span><span>${full(c.views)} on ${c.clips} clip${c.clips === 1 ? "" : "s"} (${c.posts} posts)</span></div>
       <div class="kv"><span>Quota, 24 h</span><span>${c.quota_used_24h} of ${c.quota || "–"} clips</span></div>
-      <div class="kv"><span>Link submissions</span><span>${esc(subs)}</span></div>
+      <div class="kv"><span>Posted links</span><span>${esc(subs)}</span></div>
       ${c.last_submit ? `<div class="detail">Last: ${subTag(c.last_submit.status)} ${ago(c.last_submit.at)}. ${esc(c.last_submit.detail)}</div>` : ""}
     </div>`;
   }
   if (idle.length) h += `<div class="card"><div class="sub">No clips yet, offline</div>${idle.map(c =>
     `<div class="kv"><span>${esc(c.name)}</span><span>0 / ${n(c.goal)} · quota ${c.quota_used_24h} of ${c.quota || "–"}</span></div>`).join("")}</div>`;
-  return h + `<div class="note" style="margin:6px 2px 0">Only submitted links count. Each clip counts once it passes the minimum views.</div></section>`;
+  return h + `<div class="note" style="margin:6px 2px 0">"Failed" means the automatic submit didn't go through for that link. Only submitted links count. Each clip counts once it passes the minimum views.</div></section>`;
 }
 
 function funnel() {
