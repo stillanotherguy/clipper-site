@@ -423,6 +423,28 @@ function claude() {
   </div></section>`;
 }
 
+function tuning() {
+  const t = D.tuning;
+  if (!t || !t.enabled) return "";
+  const lever = l => ({ "gap_minutes.youtube_shorts": "YouTube spacing", "gap_minutes.tiktok": "TikTok spacing",
+    "gap_minutes.instagram_reels": "Instagram spacing", threshold_offset: "Judge bar +" })[l]
+    || (/^paused\.(\w+)/.test(l) ? (PF[l.split(".")[1]] || [l])[0] + (l.endsWith(".probe") ? " test post" : " paused")
+    : /^channel_bonus\./.test(l) ? l.slice(14) + " priority" : /^flag\.no_distribution\./.test(l) ? (PF[l.split(".")[2]] || [l])[0] + " gets 0 views"
+    : l.replace(/_/g, " "));
+  const gaps = Object.keys(PF).map(k => `<div class="kv"><span>${sw(k)} ${esc(PF[k][0])}</span><span>${
+    t.paused && t.paused[k] ? `<span class="tag bad">${t.paused[k].testing ? "testing" : "paused until " + clock(t.paused[k].until)}</span>`
+    : t.gap_minutes[k] ? "1 post / " + dur(0, t.gap_minutes[k] * 60) : "default"}</span></div>`).join("");
+  const bonus = (t.bonus || []).map(([c, v]) => `<div class="kv"><span>&nbsp;&nbsp;${esc(c)}</span><span>${v > 0 ? "+" : ""}${v}</span></div>`).join("");
+  const ch = (t.changes || []).map(c => `<div class="ev"><span class="w">${clock(c.at)}</span><span><b>${esc(lever(c.lever))}</b> ${esc(String(c.old))} → ${esc(String(c.new))}<br><span class="muted">${esc(c.reason)}</span></span></div>`).join("");
+  return `<section><h2>Auto-tuning</h2><div class="card">${gaps}
+    <div class="kv"><span>Same streamer again after</span><span>${dur(0, t.same_streamer_gap * 60)}</span></div>
+    <div class="kv"><span>Judge bar</span><span>${(D.post_threshold + (t.threshold_offset || 0)).toFixed(2)}${t.threshold_offset ? " (+" + t.threshold_offset + ")" : ""}</span></div>
+    ${bonus ? `<div class="sub" style="margin-top:10px">Streamer priority (from views)</div>${bonus}` : ""}
+    <div class="sub" style="margin-top:10px">Changes</div>${ch || `<div class="empty">No changes yet.</div>`}
+    <div class="note">Adjusted hourly from real views. Every change is logged.</div>
+  </div></section>`;
+}
+
 function health() {
   const h = D.health, w = h.watchdog;
   const hbAge = h.heartbeat_at ? Date.now() / 1000 - h.heartbeat_at : null;
@@ -450,7 +472,7 @@ function render() {
   const app = document.getElementById("app");
   app.hidden = false;
   const open = [...app.querySelectorAll("details")].map(d => d.open);
-  app.innerHTML = kpis() + liveNow() + campaigns() + posts() + platforms() + viewsChart() + funnel() + channelTable() + claude() + health();
+  app.innerHTML = kpis() + liveNow() + campaigns() + posts() + platforms() + viewsChart() + funnel() + channelTable() + tuning() + claude() + health();
   app.querySelectorAll("details").forEach((d, i) => { if (open[i]) d.open = true; });
   app.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { win = b.dataset.w; render(); }));
   drawViews();
